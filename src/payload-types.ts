@@ -104,8 +104,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    membership: Membership;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    membership: MembershipSelect<false> | MembershipSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -191,11 +197,11 @@ export interface Course {
   /**
    * Pesos enteros, sin centavos. Ej.: 499
    */
-  priceMXN: number;
+  priceMxn: number;
   /**
    * Dólares enteros para compras fuera de México. Ej.: 29
    */
-  priceUSD: number;
+  priceUsd: number;
   lessons?: {
     docs?: (number | Lesson)[];
     hasNextPage?: boolean;
@@ -471,8 +477,8 @@ export interface CoursesSelect<T extends boolean = true> {
   description?: T;
   coverImage?: T;
   level?: T;
-  priceMXN?: T;
-  priceUSD?: T;
+  priceMxn?: T;
+  priceUsd?: T;
   lessons?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -640,6 +646,101 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "membership".
+ */
+export interface Membership {
+  id: number;
+  enabled?: boolean | null;
+  monthlyPriceMxn: number;
+  monthlyPriceUsd: number;
+  annualPriceMxn: number;
+  annualPriceUsd: number;
+  benefits?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  instructorName: string;
+  /**
+   * Aparece bajo el nombre. Ej.: "Instructora certificada de Hatha y Vinyasa".
+   */
+  instructorTagline?: string | null;
+  instructorPhoto?: (number | null) | Media;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  contactEmail?: string | null;
+  /**
+   * Con código de país, solo números. Ej.: 5215512345678
+   */
+  whatsapp?: string | null;
+  /**
+   * Sin @
+   */
+  instagram?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "membership_select".
+ */
+export interface MembershipSelect<T extends boolean = true> {
+  enabled?: T;
+  monthlyPriceMxn?: T;
+  monthlyPriceUsd?: T;
+  annualPriceMxn?: T;
+  annualPriceUsd?: T;
+  benefits?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  instructorName?: T;
+  instructorTagline?: T;
+  instructorPhoto?: T;
+  bio?: T;
+  contactEmail?: T;
+  whatsapp?: T;
+  instagram?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

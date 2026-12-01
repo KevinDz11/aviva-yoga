@@ -1,6 +1,7 @@
 import type { CollectionConfig, FieldHook } from 'payload'
 
 import { adminsOnly, publishedOrAdmin } from '@/access/roles'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
 import { slugify } from '@/lib/slugify'
 
 const slugFromTitle: FieldHook = ({ value, data }) => {
@@ -13,7 +14,7 @@ export const Courses: CollectionConfig = {
   labels: { singular: 'Curso', plural: 'Cursos' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'level', 'priceMXN', 'published'],
+    defaultColumns: ['title', 'level', 'priceMxn', 'published'],
     group: 'Contenido',
   },
   access: {
@@ -22,6 +23,7 @@ export const Courses: CollectionConfig = {
     update: adminsOnly,
     delete: adminsOnly,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', label: 'Título', type: 'text', required: true },
     {
@@ -70,7 +72,7 @@ export const Courses: CollectionConfig = {
       type: 'row',
       fields: [
         {
-          name: 'priceMXN',
+          name: 'priceMxn',
           label: 'Precio (MXN)',
           type: 'number',
           required: true,
@@ -78,7 +80,7 @@ export const Courses: CollectionConfig = {
           admin: { description: 'Pesos enteros, sin centavos. Ej.: 499', step: 1 },
         },
         {
-          name: 'priceUSD',
+          name: 'priceUsd',
           label: 'Precio (USD)',
           type: 'number',
           required: true,

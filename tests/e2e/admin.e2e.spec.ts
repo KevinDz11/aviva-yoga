@@ -6,6 +6,8 @@ test.describe('Admin Panel', () => {
   let page: Page
 
   test.beforeAll(async ({ browser }, testInfo) => {
+    // En dev, la primera compilación de /admin puede tardar más de 30 s.
+    testInfo.setTimeout(90_000)
     await seedTestUser()
 
     const context = await browser.newContext()

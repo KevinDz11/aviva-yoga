@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { adminFieldOnly } from '@/access/fields'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
 import { adminsOnly } from '@/access/roles'
 
 /**
@@ -23,6 +24,7 @@ export const Lessons: CollectionConfig = {
     update: adminsOnly,
     delete: adminsOnly,
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'title', label: 'Título', type: 'text', required: true },
     {

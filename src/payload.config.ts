@@ -14,6 +14,8 @@ import { Media } from './collections/Media'
 import { Purchases } from './collections/Purchases'
 import { Subscriptions } from './collections/Subscriptions'
 import { Users } from './collections/Users'
+import { Membership } from './globals/Membership'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -39,6 +41,7 @@ export default buildConfig({
     fallbackLanguage: 'es',
   },
   collections: [Courses, Lessons, Media, Customers, Purchases, Subscriptions, LessonProgress, Users],
+  globals: [Membership, SiteSettings],
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: {
