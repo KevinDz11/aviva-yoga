@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens de marca ÁVIVA YOGA (ver Guía rápida de uso).
+ * Base (70–85%): marfil, verde oscuro, salvia, vino.
+ * Acento (15–30%): terracota, ocre, coral — solo en detalles pequeños.
+ */
+@theme {
+  --color-marfil: #fffae9;
+  --color-marfil-200: #f3eddf;
+  --color-verde: #2f342c;
+  --color-salvia: #72866d;
+  --color-vino: #873348;
+  --color-terracota: #d1532b;
+  --color-ocre: #53441b;
+  --color-coral: #cd5848;
+
+  /* Yeseva One: solo títulos y frases cortas. Archivo: textos y etiquetas. */
+  --font-display: var(--font-yeseva), Georgia, serif;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-marfil);
+    color: var(--color-verde);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+}
+
+/* Texto enriquecido que la clienta escribe en el panel (descripciones, biografía). */
+@utility prose-aviva {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--color-verde) 85%, transparent);
+
+  & p + p {
+    margin-top: 1em;
+  }
+  & h2,
+  & h3 {
+    margin: 1.6em 0 0.6em;
+    color: var(--color-verde);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  & a {
+    color: var(--color-vino);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@utility label-extended {
+  font-stretch: 118%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
