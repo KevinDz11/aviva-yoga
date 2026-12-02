@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { es } from '@payloadcms/translations/languages/es'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -51,7 +52,19 @@ export default buildConfig({
     pool: {
       connectionString: requireEnv('DATABASE_URL'),
     },
+    // En desarrollo Payload sincroniza las tablas solo ("push"). Contra una base de producción
+    // (Neon) se desactiva con DATABASE_PUSH=false y los cambios van por migraciones.
+    push: process.env.DATABASE_PUSH !== 'false',
+    migrationDir: path.resolve(dirname, 'migrations'),
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    // En Vercel el disco no es persistente: las imágenes subidas van a Vercel Blob.
+    // Sin token (desarrollo local) se guardan en la carpeta /media como siempre.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+  ],
 })

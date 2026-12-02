@@ -16,12 +16,15 @@
     "test": "npm run test:int && npm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/run.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run ./src/seed/run.ts",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "ci": "npm run migrate && npm run build"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/storage-vercel-blob": "3.94.2",
     "@payloadcms/ui": "3.94.2",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",

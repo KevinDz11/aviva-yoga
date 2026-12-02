@@ -68,3 +68,33 @@ Ver `src/lib/entitlements.ts`. Una lección se puede ver si:
 3. la alumna compró ese curso y el pago está confirmado.
 
 Las compras y membresías **solo** se crean o cambian desde los webhooks de Stripe, nunca desde la página de "pago exitoso".
+
+## Base de datos en producción y migraciones
+
+En desarrollo, Payload crea y modifica las tablas solo ("push"). En producción **no**: cada cambio
+de colecciones necesita una migración versionada en `src/migrations/`.
+
+```bash
+npm run payload -- migrate:create nombre-del-cambio   # después de cambiar colecciones
+npm run migrate                                      # aplica las pendientes a DATABASE_URL
+```
+
+## Vista previa en Vercel
+
+`vercel.json` usa `npm run ci`, que aplica las migraciones y después compila. Variables necesarias
+en Vercel:
+
+| Variable | Valor |
+|---|---|
+| `DATABASE_URL` | Cadena de conexión de Neon (con pooling) |
+| `PAYLOAD_SECRET` | Cadena aleatoria nueva, distinta a la local |
+| `DATABASE_PUSH` | `false` |
+| `BLOB_READ_WRITE_TOKEN` | Se crea sola al conectar un Blob store al proyecto |
+
+Las vistas previas no se indexan en buscadores; solo el sitio final usa `SITE_INDEXING=true`.
+
+Para cargar el contenido de ejemplo en Neon desde tu equipo (nunca en el sitio final):
+
+```bash
+DATABASE_URL="<cadena de Neon>" DATABASE_PUSH=false npm run seed
+```

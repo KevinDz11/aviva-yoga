@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   },
   description: 'Cursos de yoga en línea para practicar a tu ritmo, desde casa.',
   icons: { icon: '/brand/isotipo-verde.png' },
+  // Las vistas previas (Vercel) no deben aparecer en Google; solo el sitio final con SITE_INDEXING=true.
+  robots: process.env.SITE_INDEXING === 'true' ? undefined : { index: false, follow: false },
 }
 
 type Props = { children: ReactNode }
